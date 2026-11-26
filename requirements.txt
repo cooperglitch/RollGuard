@@ -1,0 +1,12 @@
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+lightgbm>=4.3
+xgboost>=2.0
+optuna>=3.6
+torch>=2.2
+shap>=0.45
+matplotlib>=3.8
+sqlalchemy>=2.0
+pymysql>=1.1
+pyarrow>=15

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+# Freddie Mac data may not be redistributed: never commit raw files, the database or caches
+data/
+*.db
+# Commit reports/ only after a run on the REAL data (synthetic results are meaningless)
+reports_synthetic/
