@@ -135,7 +135,9 @@ def _year(p: Path) -> str:
 
 def ingest(cfg: Config) -> None:
     orig_files = sorted(cfg.raw_dir.glob("*orig*.txt"))
-    svcg_files = {_year(p): p for p in sorted(cfg.raw_dir.glob("*svcg*.txt"))}
+    # Performance files: sample_perf_YYYY.txt (2026+ releases) or sample_svcg_YYYY.txt (older).
+    svcg_files = {_year(p): p for p in sorted([*cfg.raw_dir.glob("*svcg*.txt"),
+                                               *cfg.raw_dir.glob("*perf*.txt")])}
     if not orig_files:
         raise FileNotFoundError(
             f"No *orig*.txt files in {cfg.raw_dir}. Download the Freddie Mac sample files "

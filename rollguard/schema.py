@@ -2,11 +2,14 @@
 
 Files are pipe-delimited with no header:
   sample_orig_YYYY.txt  - one row per loan (origination attributes)
-  sample_svcg_YYYY.txt  - one row per loan per month (monthly performance)
+  sample_perf_YYYY.txt  - one row per loan per month (monthly performance;
+                          named sample_svcg_YYYY.txt in releases before 2026)
 
-Layouts follow Freddie Mac's "Single-Family Loan-Level Dataset General User Guide".
-Older releases have fewer trailing columns; the loader pads missing ones, and warns
-if a file has a column count it does not expect, so check the guide if that happens.
+Layouts follow Freddie Mac's July 2026 file layout (file_layout_july_2026.xlsx and
+file_headers_july_2026.zip on the dataset page). Compared with earlier releases, the
+origination file dropped SERVICER NAME and MI CANCELLATION INDICATOR (both moved to the
+performance file) and gained VANTAGESCORE 4.0. Every column RollGuard uses keeps its
+position. The loader warns if a file has a column count it does not expect.
 """
 
 ORIG_COLS = [
@@ -14,8 +17,8 @@ ORIG_COLS = [
     "n_units", "occupancy", "orig_cltv", "orig_dti", "orig_upb", "orig_ltv",
     "orig_rate", "channel", "ppm_flag", "amort_type", "state", "prop_type",
     "postal_code", "loan_id", "purpose", "orig_term", "n_borrowers", "seller",
-    "servicer", "super_conforming", "pre_harp_id", "program_ind", "harp_ind",
-    "valuation_method", "io_ind", "mi_cancel_ind",
+    "super_conforming", "pre_harp_id", "program_ind", "harp_ind",
+    "valuation_method", "io_ind", "vantage_score",
 ]
 
 SVCG_COLS = [
@@ -25,7 +28,8 @@ SVCG_COLS = [
     "total_expenses", "legal_costs", "maint_costs", "taxes_ins", "misc_expenses",
     "actual_loss", "cum_mod_cost", "step_mod_flag", "payment_deferral", "eltv",
     "zb_removal_upb", "dlq_accrued_int", "dlq_disaster", "assist_status",
-    "cur_month_mod_cost", "int_bearing_upb",
+    "cur_month_mod_cost", "int_bearing_upb", "mi_cancel_ind", "servicer",
+    "bankruptcy_cramdown_costs",
 ]
 
 ORIG_KEEP = [

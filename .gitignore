@@ -6,3 +6,8 @@ data/
 *.db
 # Commit reports/ only after a run on the REAL data (synthetic results are meaningless)
 reports_synthetic/
+
+# CI / smoke-test scratch output
+ci/
+# Per-loan output derived from licensed Freddie Mac data: keep local
+reports/reason_codes_top200.csv

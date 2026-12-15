@@ -13,19 +13,21 @@ from pathlib import Path
 
 from rollguard.config import Config
 
-STEPS = ["ingest", "features", "train", "report"]
+STEPS = ["ingest", "quality", "features", "train", "report"]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--steps", default=",".join(STEPS), help=f"comma list of {STEPS}")
-    ap.add_argument("--raw-dir", type=Path, help="folder with sample_orig_*.txt / sample_svcg_*.txt")
+    ap.add_argument("--raw-dir", type=Path, help="folder with sample_orig_*.txt / sample_perf_*.txt")
     ap.add_argument("--db", help="SQLAlchemy URL, e.g. mysql+pymysql://user:pw@localhost/rollguard")
     ap.add_argument("--work-dir", type=Path)
     ap.add_argument("--report-dir", type=Path)
     ap.add_argument("--loan-fraction", type=float, help="keep this share of loans at ingest")
     ap.add_argument("--target", choices=["y_true", "y_90"])
     ap.add_argument("--fast", action="store_true", help="few tuning trials / epochs (smoke test)")
+    ap.add_argument("--allow-dq-errors", action="store_true",
+                    help="report data-quality errors instead of stopping the pipeline")
     args = ap.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
@@ -54,6 +56,9 @@ def main() -> None:
         ingest(cfg)
         for stale in ("panel.parquet",):        # cached panel depends on the DB contents
             (cfg.work_dir / stale).unlink(missing_ok=True)
+    if "quality" in steps:
+        from rollguard.quality import check_data
+        check_data(cfg, raise_on_error=not args.allow_dq_errors)
     if "features" in steps:
         from rollguard.features import build_snapshots
         build_snapshots(cfg)

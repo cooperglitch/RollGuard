@@ -204,8 +204,8 @@ def make(out: Path, n_per_year: int, start_year: int, end_year: int, data_end: i
             "channel": channel[idx], "ppm": "N", "amort": "FRM", "state": state[idx],
             "prop": prop[idx], "zip": "12300", "loan_id": loan_id[idx], "purpose": purpose[idx],
             "term": term[idx], "nb": n_borr[idx], "seller": "Other sellers",
-            "servicer": "Other servicers", "sc": blank, "preharp": blank, "prog": "9",
-            "harp": blank, "val": "2", "io": "N", "mic": "N",
+            "sc": blank, "preharp": blank, "prog": "9",
+            "harp": blank, "val": "2", "io": "N", "vantage": 9999,
         })
         o.to_csv(out / f"sample_orig_{y}.txt", sep="|", header=False, index=False)
 
@@ -231,7 +231,10 @@ def make(out: Path, n_per_year: int, start_year: int, end_year: int, data_end: i
         cols["assist"] = p["assist"].to_numpy()
         cols["cur_mod_cost"] = blank
         cols["ib_upb"] = blank
-        pd.DataFrame(cols, index=range(n)).to_csv(out / f"sample_svcg_{y}.txt", sep="|",
+        cols["mic"] = "N"
+        cols["servicer"] = "Other servicers"
+        cols["cramdown"] = blank
+        pd.DataFrame(cols, index=range(n)).to_csv(out / f"sample_perf_{y}.txt", sep="|",
                                                   header=False, index=False)
     print(f"Wrote {N:,} loans and {len(perf):,} monthly rows to {out}")
 
